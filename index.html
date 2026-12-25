@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Una carta de Navidad para ti</title>
+<meta name="claude:search" content="Página navideña interactiva con cuenta regresiva para abrir una carta de amor. Gatitos negros animados toman té, bordan, tocan guitarra y regalan una rosa, soles que dicen te amo, nieve y una carta antigua de bordes quemados.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Mountains+of+Christmas:wght@700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--noche:#14163a;--nieve:#eef2ff;--rojo:#c8324a;--oro:#ffd36b;--tinta:#1d3484}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--nieve);background:linear-gradient(#0c0e2b 0,#1d3a80 280px,#3576b8 520px);min-height:100vh;overflow-x:hidden}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#nieve{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+#luces{display:flex;justify-content:space-between;padding:0 8px;border-top:2px solid #2c5a45;position:relative;z-index:2;margin-top:6px}
+#luces i{width:11px;height:17px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--c);box-shadow:0 0 12px 3px var(--c);animation:titila 1.6s var(--d) infinite alternate}
+@keyframes titila{to{opacity:.3;box-shadow:0 0 3px var(--c)}}
+header{text-align:center;padding:22px 14px 8px;position:relative;z-index:2}
+h1{font-family:'Mountains of Christmas',cursive;font-size:clamp(2.2rem,9vw,4rem);line-height:1.05;text-shadow:0 3px 0 var(--rojo)}
+header p{margin:10px auto 0;max-width:430px;line-height:1.45;text-wrap:balance}
+#centro{position:relative;z-index:2;text-align:center;padding:12px}
+#reloj{display:flex;justify-content:center;gap:8px}
+#reloj div{width:74px;padding:10px 0;border-radius:16px;background:#fff1;border:2px solid #fff3}
+#reloj b{display:block;font-size:2rem;color:var(--oro);font-variant-numeric:tabular-nums}
+#reloj span{font-size:.72rem}
+#ir{display:none;margin:0 auto;border-radius:30px;padding:14px 22px;background:var(--rojo);font-weight:800;box-shadow:0 0 30px #ffd36b88;animation:late 1.4s infinite}
+@keyframes late{50%{transform:scale(1.06)}}
+#nota{margin-top:12px;font-size:.95rem}
+#musica{margin-top:12px;border:2px solid #fff4;border-radius:30px;padding:8px 16px}
+</style>
+<canvas id="nieve" aria-hidden="true"></canvas>
+<div id="luces" aria-hidden="true"></div>
+<header>
+  <h1>Feliz Navidad, mi amor</h1>
+  <p>Amor, toca los soles y los gatitos, dicen cositas para ti. Abajo está tu cartita en la caja de regalo. Te amooo 🌹</p>
+</header>
+<section id="centro">
+  <div id="reloj" role="timer">
+    <div><b id="d">--</b><span>días</span></div><div><b id="h">--</b><span>horas</span></div><div><b id="m">--</b><span>min</span></div><div><b id="s">--</b><span>seg</span></div>
+  </div>
+  <button id="ir">Tu regalo está listo ↓</button>
+  <p id="nota">Tu carta se abre a las 12 de la noche del 24 de diciembre</p>
+  <button id="musica">♪ Cajita de música</button>
+</section>
+<style>
+#escena{position:relative;z-index:2;display:grid;grid-template-columns:repeat(2,1fr);gap:26px 6px;max-width:900px;margin:20px auto 0;padding:26px 8px 120px}
+@media(min-width:700px){#escena{grid-template-columns:repeat(5,1fr)}}
+.gato{position:relative;text-align:center;touch-action:manipulation;color:var(--noche)}
+.gato svg{width:100%;max-width:190px;overflow:visible}
+.gato.feliz{z-index:3}
+.pup{transform:translate(var(--px,0px),var(--py,0px));transition:transform .35s ease-out}
+.dormido .abiertos{display:none}
+.cerrados{display:none}.dormido .cerrados{display:inline}.feliz .cerrados{display:none}
+.respira{transform-origin:80px 134px;animation:respira 3.4s ease-in-out infinite}
+@keyframes respira{50%{transform:scale(1.02,1.06)}}
+.pelota{animation:pelota 1.5s ease-in-out infinite}
+@keyframes pelota{0%,100%{transform:translate(0,14px)}50%{transform:translate(6px,-22px)}}
+.rosa{transform-origin:100px 112px;transform:scale(.7);transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+.feliz .rosa{transform:scale(1.75)}
+.cola{transform-origin:108px 114px;animation:cola 2.2s ease-in-out infinite alternate}
+@keyframes cola{from{transform:rotate(-10deg)}to{transform:rotate(16deg)}}
+.cabeza{transform-origin:80px 76px;animation:cabeza 3.6s ease-in-out infinite}
+@keyframes cabeza{30%{transform:rotate(-6deg)}70%{transform:rotate(6deg)}}
+.ojo{transform-box:fill-box;transform-origin:center;animation:parpadeo 4s infinite}
+@keyframes parpadeo{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+.feliz-ojos{display:none}
+.feliz .abiertos{display:none}.feliz .feliz-ojos{display:inline}
+.feliz svg{animation:salto .6s 2}
+@keyframes salto{40%{transform:translateY(-16px) rotate(-4deg)}}
+.globo{position:absolute;left:50%;top:-8px;transform:translateX(-50%);background:var(--noche);color:#fff;border-radius:20px;padding:4px 12px;font-size:.85rem;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
+.globo{z-index:2}.gato .globo{top:auto;bottom:calc(100% - 8px);white-space:normal;width:max-content;max-width:165px;line-height:1.25;text-align:center}
+.feliz .globo{opacity:1}
+.sorbo{animation:sorbo 3s ease-in-out infinite}
+@keyframes sorbo{40%,60%{transform:translate(0,-26px)}}
+.vapor{animation:vapor 2s ease-out infinite}
+@keyframes vapor{from{opacity:.9;transform:translateY(4px)}to{opacity:0;transform:translateY(-14px)}}
+.aguja{animation:aguja 1.1s ease-in-out infinite}
+@keyframes aguja{50%{transform:translate(12px,-14px)}}
+.puntada{stroke-dasharray:110;animation:coser 6s linear infinite}
+@keyframes coser{from{stroke-dashoffset:110}80%,to{stroke-dashoffset:0}}
+.ovillo{transform-box:fill-box;transform-origin:center;animation:rodar 2.4s ease-in-out infinite alternate}
+@keyframes rodar{from{transform:translateX(-22px) rotate(-200deg)}to{transform:translateX(16px) rotate(120deg)}}
+.zz{animation:vapor 2.6s infinite}
+.pata{animation:pata 1.6s ease-in-out infinite alternate}
+@keyframes pata{to{transform:translate(-6px,-10px)}}
+#paseo{position:fixed;bottom:0;left:0;width:110px;z-index:3;animation:pasear 22s linear infinite}
+@keyframes pasear{0%{transform:translateX(-120px) scaleX(1)}49%{transform:translateX(100vw) scaleX(1)}50%{transform:translateX(100vw) scaleX(-1)}99%{transform:translateX(-120px) scaleX(-1)}100%{transform:translateX(-120px) scaleX(1)}}
+.patita{animation:andar .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:top}
+.patita.b{animation-direction:alternate-reverse}
+@keyframes andar{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
+.asoma{position:fixed;width:74px;z-index:3;animation:asomar 9s ease-in-out infinite}
+.asoma.iz{left:-6px;top:38%;--g:90deg}.asoma.de{right:-6px;top:66%;--g:-90deg;animation-delay:4s}
+@keyframes asomar{0%,55%,100%{transform:translateX(var(--x)) rotate(var(--g))}70%,85%{transform:translateX(0) rotate(var(--g))}}
+.asoma.iz{--x:-80px}.asoma.de{--x:80px}
+</style>
+<style>
+#regalo{grid-column:1/-1;justify-self:center;text-align:center;margin-top:26px;color:var(--nieve)}
+#regalo svg{width:230px;max-width:70vw;overflow:visible}
+#regalo b{display:block;font-weight:800;margin-top:6px}
+#tapa,#carta-mini{transition:transform .9s cubic-bezier(.3,1.5,.5,1),opacity .5s}
+#regalo.listo svg{filter:drop-shadow(0 0 16px #ffb300);animation:brinca 1.6s ease-in-out infinite}
+@keyframes brinca{0%,60%,100%{transform:none}70%{transform:translateY(-14px) rotate(-4deg)}80%{transform:rotate(4deg)}90%{transform:translateY(-6px)}}
+#regalo.cerrado svg{animation:tiembla .5s}
+@keyframes tiembla{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+#regalo.abierto svg{animation:none}
+#regalo.abierto #tapa{transform:translate(58px,-92px) rotate(28deg)}
+#regalo.abierto #carta-mini{transform:translateY(-68px)}
+</style>
+<main id="escena" aria-label="Gatitos negros">
+<button id="regalo" aria-label="Cajita de regalo con tu carta">
+<svg viewBox="0 0 200 180">
+<ellipse cx="100" cy="170" rx="82" ry="8" fill="#0002"/>
+<g id="carta-mini"><rect x="58" y="80" width="84" height="62" rx="4" fill="#f3e0b2" stroke="#7a4a1c" stroke-width="3"/><path d="M68 94h62M68 104h54M68 114h60" stroke="#1d3484" stroke-width="2.5"/></g>
+<rect x="34" y="84" width="132" height="84" rx="8" fill="#c8324a"/><rect x="88" y="84" width="24" height="84" fill="#ffd36b"/>
+<g id="tapa"><rect x="24" y="62" width="152" height="30" rx="7" fill="#e0475e"/><rect x="88" y="62" width="24" height="30" fill="#ffd36b"/><path d="M100 62C62 62 52 26 76 30C92 33 100 52 100 62C100 52 108 33 124 30C148 26 138 62 100 62Z" fill="#ffd36b" stroke="#d99a1c" stroke-width="3"/><circle cx="100" cy="59" r="9" fill="#f0b429"/></g>
+</svg>
+<b id="rotulo">🔒 Se abre a las 12</b>
+</button>
+</main>
+<div id="paseo" class="gato" aria-hidden="true"></div>
+<div class="asoma iz gato" aria-hidden="true"></div>
+<div class="asoma de gato" aria-hidden="true"></div>
+<style>
+.sol{position:fixed;left:0;top:0;width:50px;height:50px;z-index:4;will-change:transform}
+.sol svg{width:100%;height:100%;filter:drop-shadow(0 0 9px #ffc94d);overflow:visible}
+.rayos{transform-origin:40px 40px;animation:girar 9s linear infinite}
+@keyframes girar{to{transform:rotate(360deg)}}
+.amor{position:fixed;z-index:8;pointer-events:none;font-family:Caveat,cursive;font-weight:700;font-size:1.9rem;color:#fff;background:var(--rojo);border-radius:30px;padding:0 16px;white-space:nowrap;animation:flota 1.8s ease-out forwards}
+.corazon{position:fixed;z-index:8;pointer-events:none;color:#ff6b88;font-size:1.3rem;animation:flota 1.5s ease-out forwards}
+@keyframes flota{to{translate:var(--dx,0) -90px;opacity:0}}
+</style>
+<style>
+#velo{position:fixed;inset:0;z-index:6;background:#07081dee;overflow-y:auto;padding:56px 12px 40px;display:none}
+#velo.abierto{display:block}
+#cerrar{position:fixed;top:10px;right:12px;z-index:7;font-size:1.1rem;border:2px solid #fff6;border-radius:30px;padding:4px 14px;background:#14163a}
+#carta{position:relative;max-width:520px;margin:0 auto;filter:drop-shadow(0 0 14px #ff8a2a66);animation:abrir 1.1s ease-out}
+@keyframes abrir{from{transform:scale(.4) rotate(-8deg);opacity:0}}
+#quemado{position:absolute;inset:0;background:#241005}
+#papel{position:relative;margin:7px;padding:52px 34px 60px;color:var(--tinta);font-family:Caveat,cursive;font-weight:500;font-size:1.6rem;line-height:1.45;background:radial-gradient(circle at 92% 8%,#7a3b0a99,transparent 17%),radial-gradient(circle at 4% 93%,#6b3008aa,transparent 20%),radial-gradient(circle at 80% 70%,#a8763a33,transparent 12%),radial-gradient(#f7e8c3,#e6cb92);box-shadow:inset 0 0 34px 16px #8a4a14cc,inset 0 0 90px 20px #a56a2855}
+#papel p{margin-bottom:.9em;transform:rotate(-.5deg);opacity:0;animation:tinta 1.4s forwards}
+#papel p:nth-child(even){transform:rotate(.4deg)}
+@keyframes tinta{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion:reduce){#papel p{opacity:1}}
+</style>
+<div id="velo" role="dialog" aria-label="Carta">
+  <button id="cerrar">Cerrar ✕</button>
+  <article id="carta"><div id="quemado"></div><div id="papel">
+<!-- CARTA -->
+<p>Feliz Navidad, mi chanchitaaa, te amoooo.</p>
+<p>Literalmente eres mi regalito de Navidad. Gracias por llegar a mi vida, por iluminarme y ser mi solcito.</p>
+<p>Gracias por darme tanto cariño y amor. Me encanta pasar tiempo contigo, reírme y regalonear.</p>
+<p>Espero que esta sea la primera de muchas Navidades.</p>
+<p>Besito, mi vida, y feliz Navidad, amor míooo.</p>
+<p style="text-align:right">Martín ♥</p>
+  </div></div></article>
+</div>
+<script>
+const $=q=>document.querySelector(q),azar=(a,b)=>a+Math.random()*(b-a);
+const calma=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* luces */
+const col=['#ff5470','#ffd36b','#5ee6a8','#6bb8ff'];
+for(let i=0;i<18;i++){const l=document.createElement('i');l.style.cssText=`--c:${col[i%4]};--d:${(i%5)*.3}s`;$('#luces').append(l)}
+
+/* gatitos: siluetas negras peluditas de ojos grandes */
+const N='#07060c',CR='#f7edc6';
+let sem=11;const rnd=()=>(sem=(sem*16807)%2147483647)/2147483647;
+function pelo(cx,cy,rx,ry,j=2.4){const n=Math.round((rx+ry)*1.1),p=[];for(let i=0;i<n*2;i++){const a=i/n*Math.PI,k=i%2?rnd()*j:-.4;p.push(((cx+Math.cos(a)*(rx+k)).toFixed(1))+' '+((cy+Math.sin(a)*(ry+k)).toFixed(1)))}return `<path d="M${p.join('L')}Z" fill="${N}"/>`}
+const sombra=(x=80,r=52)=>`<ellipse cx="${x}" cy="136" rx="${r}" ry="7" fill="#143a80" opacity=".65"/>`;
+const pata=(x,y)=>`<circle cx="${x}" cy="${y}" r="9.5" fill="${N}"/><path d="M${x-3} ${y-7}v5M${x+3} ${y-7}v5" stroke="${CR}" stroke-width="1.5" stroke-linecap="round"/>`;
+const trazo=(d,w=12)=>`<path d="${d}" fill="none" stroke="${N}" stroke-width="${w}" stroke-linecap="round"/>`;
+function cabeza(gorro){return `<g class="cabeza"><path d="M46 48Q40 15 49 11Q57 9 78 30ZM114 48Q120 15 111 11Q103 9 82 30Z" fill="${N}"/><path d="M52 36Q48 19 52 18Q57 18 67 29Z" fill="#1f4f8a"/><path d="M108 36Q112 19 108 18Q103 18 93 29Z" fill="#2f7278"/>${pelo(80,53,36,27)}
+<path d="M50 61L27 56M50 66L29 69M110 61L133 56M110 66L131 69" stroke="${CR}" stroke-width="1.6" stroke-linecap="round"/>
+<g class="abiertos">${[64,96].map(x=>`<g class="ojo"><ellipse cx="${x}" cy="50" rx="12" ry="13" fill="${CR}"/><g class="pup"><ellipse cx="${x}" cy="50" rx="7.6" ry="8.8" fill="${N}"/><circle cx="${x+2.6}" cy="46.5" r="2" fill="#fff"/></g></g>`).join('')}</g>
+<path class="cerrados" d="M54 51q10 8 20 0M86 51q10 8 20 0" fill="none" stroke="${CR}" stroke-width="3" stroke-linecap="round"/>
+<path class="feliz-ojos" d="M54 54q10-14 20 0M86 54q10-14 20 0" fill="none" stroke="${CR}" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="80" cy="61" rx="3.6" ry="2.4" fill="#f09a98"/><path d="M75 67q2.5 3 5 0q2.5 3 5 0" fill="none" stroke="${CR}" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="54" cy="68" rx="3" ry="1.8" fill="#f09a98"/><ellipse cx="106" cy="68" rx="3" ry="1.8" fill="#f09a98"/>
+${gorro?'<path d="M57 30Q76-6 112 12L101 30Z" fill="#c8324a"/><rect x="53" y="25" width="54" height="10" rx="5" fill="#fff"/><circle cx="113" cy="13" r="8" fill="#fff"/>':''}</g>`}
+const svg=t=>`<svg viewBox="0 0 160 145">${t}</svg>`;
+const cuerpo=gorro=>`<g class="cola">${trazo('M104 122C142 126 150 96 136 74')}</g>${pelo(80,106,31,29)}<ellipse cx="64" cy="131" rx="14" ry="8" fill="${N}"/><ellipse cx="96" cy="131" rx="14" ry="8" fill="${N}"/>${cabeza(gorro)}`;
+const sentado=(extra,gorro)=>svg(sombra()+cuerpo(gorro)+extra);
+const escenas=[
+{n:'Gatito con una rosa',f:['Una rosa para ti'],rosa:1,d:sentado(`<g class="rosa"><path d="M100 114Q104 96 112 78" fill="none" stroke="#7fb03c" stroke-width="3.5" stroke-linecap="round"/><path d="M104 98q12-8 15 2q-9 6-15-2" fill="#7fb03c"/><circle cx="112" cy="68" r="12" fill="#c81f3f"/><circle cx="104" cy="70" r="7" fill="#e23a57"/><circle cx="120" cy="70" r="7" fill="#b01735"/><circle cx="112" cy="62" r="8" fill="#ee5a72"/><path d="M107 63q5-6 9 0q-1 5-5 4q-3-1-1-3" fill="none" stroke="#8f1029" stroke-width="1.8" stroke-linecap="round"/></g>${pata(100,112)}`)},
+{n:'Gatito tomando té',f:['Te amo, mi pulgita'],d:sentado(`<g class="sorbo"><path class="vapor" d="M73 90q-6-8 0-14M87 90q6-8 0-14" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M63 95h34l-4 23H67z" fill="#e0475e"/><path d="M97 99q14 4-3 13" fill="none" stroke="#e0475e" stroke-width="4"/><path d="M66 106h28" stroke="#fff" stroke-width="3"/>${pata(61,109)}${pata(99,109)}</g>`,true)},
+{n:'Gatito bordando',f:['Gracias por llegar a mi vida'],d:sentado(`<circle cx="76" cy="109" r="26" fill="#fff8ea" stroke="#c98a45" stroke-width="5"/><path class="puntada" d="M76 124C52 108 58 92 68 94q7 1 8 8q1-7 8-8c10-2 16 14-8 30" fill="none" stroke="#c8324a" stroke-width="3.5"/>${pata(47,114)}<g class="aguja"><path d="M96 114L79 98" stroke="#556" stroke-width="2.5"/>${pata(100,116)}</g>`)},
+{n:'Gatito jugando con lana',f:['Besito en el poto'],inv:1,d:svg(`${sombra(84,66)}<g class="cola" style="transform-origin:134px 122px">${trazo('M130 122C156 122 158 96 148 80')}</g>${pelo(94,117,44,18)}${trazo('M74 108L68 82')}${trazo('M92 106L96 80')}${trazo('M122 108Q136 100 130 86')}<g transform="translate(40 100) rotate(163) scale(.84) translate(-80 -52)">${cabeza(false)}</g><g class="pelota"><circle cx="80" cy="48" r="15" fill="#e0536a"/><path d="M66 43q14 9 28 0M68 56q12-12 24-1M77 34q-6 14 5 28" fill="none" stroke="#ffd0d8" stroke-width="2"/></g>`)},
+{n:'Gatito tocando guitarra',f:['Eres mi solcito'],guitarra:1,d:sentado(`<g transform="rotate(-24 80 112)"><rect x="92" y="108" width="50" height="7" fill="#7a4a24"/><rect x="140" y="105" width="13" height="13" rx="3" fill="#5a3214"/><circle cx="62" cy="112" r="18" fill="#d8924a"/><circle cx="86" cy="112" r="14" fill="#d8924a"/><circle cx="76" cy="112" r="6.5" fill="#5a3214"/><path d="M52 110h90M52 114h90" stroke="#fff3d6" stroke-width=".9"/></g><g class="aguja">${pata(70,116)}</g>${pata(121,93)}`)},
+{n:'Gatito horneando galletas',f:['Son para ti','Probé solo una…'],d:sentado(`<rect x="36" y="113" width="88" height="9" rx="4" fill="#d5dcec"/>${[55,80,105].map(x=>`<circle cx="${x}" cy="108" r="10.5" fill="#dc9c55"/><circle cx="${x-3}" cy="105" r="2" fill="#5a3214"/><circle cx="${x+3}" cy="110" r="2" fill="#5a3214"/>`).join('')}${pata(36,111)}${pata(124,111)}`,true)},
+{n:'Gatito leyendo',f:['Y vivieron felices…','Shh, está en lo mejor'],d:svg(`${sombra(80,60)}<g class="cola" style="transform-origin:120px 122px">${trazo('M116 124C150 128 154 104 142 88')}</g>${pelo(80,96,28,28)}${pelo(80,114,46,21)}${cabeza(false)}<path d="M42 98l38 8 38-8v32l-38 8-38-8z" fill="#c8324a"/><path d="M47 99l33 7 33-7v26l-33 7-33-7z" fill="#fff8ea"/><path d="M80 106v26M53 108l20 4M53 115l20 4M87 112l20-4M87 119l20-4" stroke="#9a8f7a" stroke-width="2"/>${pata(41,117)}${pata(119,117)}`)},
+{n:'Gatito dentro de un regalo',f:['¡Sorpresa!','Tu regalo soy yo'],d:svg(`${sombra(80,58)}${pelo(80,92,28,24)}${cabeza(true)}<rect x="34" y="90" width="92" height="46" rx="4" fill="#2f8a57"/><rect x="29" y="86" width="102" height="13" rx="4" fill="#3aa569"/><path d="M80 86v50" stroke="#ffd36b" stroke-width="11"/>${pata(55,88)}${pata(105,88)}`)},
+{n:'Gatito adornando el árbol',f:['¿Quedó derecha?','¡Qué lindo!'],d:svg(`${sombra(84,66)}<g transform="translate(-24 0)">${cuerpo(false)}</g><g transform="translate(103 40)"><path d="M22 0L44 36H34L52 66H38L56 92H-12L6 66H-8L10 36H0Z" fill="#2f8a57"/><path d="M16 92h12v8H16z" fill="#7a4a24"/><circle cx="22" cy="28" r="4" fill="#ffd36b"/><circle cx="32" cy="54" r="4.5" fill="#e0536a"/><circle cx="12" cy="80" r="4.5" fill="#8fd0ff"/><circle cx="38" cy="82" r="4" fill="#ffd36b"/><text x="22" y="5" text-anchor="middle" font-size="20" fill="#ffd36b">★</text></g>${trazo('M78 106L98 100')}<g class="pata"><circle cx="110" cy="92" r="8" fill="#e0536a"/>${pata(101,99)}</g>`)},
+{n:'Gatito durmiendo siesta',f:['Prrrrr…','Cinco minutitos más'],dormido:1,d:svg(`${sombra(84,66)}<g class="respira">${pelo(96,114,46,22)}</g>${trazo('M136 118C150 134 118 138 84 134',13)}<g transform="translate(46 106) rotate(-6) scale(.86) translate(-80 -52)">${cabeza(true)}</g><g class="zz" fill="#fff" font-weight="800" font-size="20"><text x="86" y="62">z</text><text x="102" y="42">Z</text></g>`)}];
+function react(el,frase){if(el.classList.contains('feliz'))return;el.classList.add('feliz');const g=el.querySelector('.globo');if(g&&el.frases)g.textContent=frase||el.frases[Math.random()*el.frases.length|0];const r=el.getBoundingClientRect();lluvia(r.left+r.width/2,r.top+r.height/3,3);setTimeout(()=>el.classList.remove('feliz'),el.rosa?3200:2400)}
+for(const c of escenas){const b=document.createElement('button');b.className='gato'+(c.dormido?' dormido':'');b.frases=c.f;b.rosa=c.rosa;b.inv=c.inv;b.setAttribute('aria-label',c.n);b.innerHTML=`<span class="globo"></span>${c.d}`;
+if(!c.rosa)b.onpointerenter=e=>{if(e.pointerType==='mouse')react(b)};
+b.onclick=()=>{if(c.guitarra)[196,261.6,329.6,392,523.3].forEach((f,i)=>nota(f,i*.07,1));if(c.rosa&&!b.classList.contains('feliz')){const r=b.getBoundingClientRect();for(let i=0;i<5;i++)setTimeout(()=>flotante('corazon','🌹',(i%2?r.left+azar(-4,16):r.right-azar(24,44)),r.top+azar(60,120)),i*160)}react(b)};$('#regalo').before(b)}
+$('#paseo').innerHTML=`<svg viewBox="0 0 140 100" style="width:110px;overflow:visible"><g class="cola" style="transform-origin:28px 58px">${trazo('M30 60Q2 50 12 18',10)}</g>${[[34,'a'],[50,'b'],[82,'a'],[96,'b']].map(([x,c])=>`<rect class="patita ${c}" x="${x}" y="64" width="11" height="32" rx="5.5" fill="${N}"/>`).join('')}${pelo(66,62,42,19)}<g transform="translate(46 2) scale(.82)">${cabeza(true)}</g></svg>`;
+document.querySelectorAll('.asoma').forEach(a=>a.innerHTML=`<svg viewBox="35 0 90 80">${cabeza(false)}</svg>`);
+document.querySelectorAll('#paseo,.asoma').forEach(e=>e.onclick=()=>react(e));
+
+/* corazones y soles */
+function flotante(cls,txt,x,y){const e=document.createElement('span');e.className=cls;e.textContent=txt;e.style.left=x+'px';e.style.top=y+'px';e.style.setProperty('--dx',azar(-50,50)+'px');document.body.append(e);setTimeout(()=>e.remove(),1800)}
+function lluvia(x,y,n){for(let i=0;i<n;i++)setTimeout(()=>flotante('corazon','♥',x+azar(-30,30),y+azar(-20,20)),i*90)}
+const cara=`<svg viewBox="0 0 80 80"><g class="rayos" stroke="#ffb82e" stroke-width="6" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>`<path d="M40 3v9" transform="rotate(${a} 40 40)"/>`).join('')}</g><circle cx="40" cy="40" r="23" fill="#ffd34d"/><circle cx="32" cy="36" r="3" fill="#553"/><circle cx="48" cy="36" r="3" fill="#553"/><path d="M31 46q9 9 18 0" fill="none" stroke="#553" stroke-width="3" stroke-linecap="round"/><circle cx="26" cy="45" r="4" fill="#ff8f7a"/><circle cx="54" cy="45" r="4" fill="#ff8f7a"/></svg>`;
+const soles=[...Array(3)].map((_,i)=>{const b=document.createElement('button');b.className='sol';b.setAttribute('aria-label','Sol');b.innerHTML=cara;b.fase=i*Math.PI*2/3;b.onpointerdown=()=>b.quieto=1;b.onpointerup=b.onpointercancel=b.onpointerleave=()=>b.quieto=0;b.onclick=()=>{const r=b.getBoundingClientRect();flotante('amor','Te amo ♥',Math.max(6,Math.min(r.left-30,innerWidth-150)),Math.max(90,r.top));lluvia(r.left+29,r.top+29,6);notaSol()};document.body.append(b);return b});
+let t=0,antes=0;
+function mover(ahora){const dt=Math.min(ahora-antes,50)/1000*(calma?0:1);t+=dt;antes=ahora;soles.forEach((s,i)=>{if(s.quieto){s.fase-=dt*.22;return}const a=s.fase+t*.22,w=(innerWidth-64)/2,h=(innerHeight-74)/2,k=i%2?.74:1;const x=w+Math.cos(a)*w*k,y=h+6+Math.sin(a)*h*k+Math.sin(t*2+i)*7;s.style.transform=`translate(${x}px,${y}px)`});requestAnimationFrame(mover)}
+requestAnimationFrame(mover);
+setInterval(()=>{if($('#velo').classList.contains('abierto'))return;const gs=[...document.querySelectorAll('#escena .gato')];for(const s of soles){const a=s.getBoundingClientRect(),x=a.left+29,y=a.top+29;for(const g of gs){const r=g.getBoundingClientRect();if(x>r.left+30&&x<r.right-30&&y>r.top+20&&y<r.bottom-20&&!g.rosa&&Date.now()-(g.u||0)>15000){g.u=Date.now();react(g)}}}},600);
+/* los gatitos siguen con la mirada al sol más cercano */
+setInterval(()=>{const ps=soles.map(s=>{const r=s.getBoundingClientRect();return[r.left+25,r.top+25]});document.querySelectorAll('.gato').forEach(g=>{const r=g.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const x=r.left+r.width/2,y=r.top+r.height*.36;let m=1e9,dx=0,dy=0;for(const p of ps){const d=Math.hypot(p[0]-x,p[1]-y);if(d<m){m=d;dx=(p[0]-x)/(d||1);dy=(p[1]-y)/(d||1)}}const k=g.inv?-1:1;g.style.setProperty('--px',dx*3.4*k+'px');g.style.setProperty('--py',dy*3.2*k+'px')})},250);
+
+/* música: Noche de paz (1818) */
+let ac,tocando=[];
+function nota(f,cuando,dur){try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();try{navigator.audioSession.type='playback'}catch(e){}}ac.resume();const o=ac.createOscillator(),g=ac.createGain(),i=ac.currentTime+cuando;o.frequency.value=f;g.gain.setValueAtTime(.12,i);g.gain.exponentialRampToValueAtTime(.001,i+dur+.5);o.connect(g).connect(ac.destination);o.start(i);o.stop(i+dur+.6);return o}catch(e){}}
+const G=392,A=440,E=329.6,D5=587.3,Bn=493.9,C5=523.3,F5=698.5,E5=659.3,F=349.2,D=293.7,C=261.6;
+const mel=[[G,1.5],[A,.5],[G,1],[E,3],[G,1.5],[A,.5],[G,1],[E,3],[D5,2],[D5,1],[Bn,3],[C5,2],[C5,1],[G,3],[A,2],[A,1],[C5,1.5],[Bn,.5],[A,1],[G,1.5],[A,.5],[G,1],[E,3],[A,2],[A,1],[C5,1.5],[Bn,.5],[A,1],[G,1.5],[A,.5],[G,1],[E,3],[D5,2],[D5,1],[F5,1.5],[D5,.5],[Bn,1],[C5,3],[E5,3],[C5,1.5],[G,.5],[E,1],[G,1.5],[F,.5],[D,1],[C,5]];
+let fin,inicio=0,turno=0;
+const PULSO=.37; /* segundos por tiempo: menos = más rápido */
+/* cada sol toca la siguiente nota; si la cajita suena, acompaña la nota del momento */
+function notaSol(){if(tocando.length){let c=ac.currentTime-inicio;for(const [f,d] of mel){c-=d*PULSO;if(c<0){nota(f*4,0,.5);return}}return}nota(mel[turno][0]*2,0,.9);turno=(turno+1)%mel.length}
+$('#musica').onclick=()=>{const btn=$('#musica');clearTimeout(fin);if(tocando.length){tocando.forEach(o=>{try{o.stop()}catch(e){}});tocando=[];btn.textContent='♪ Cajita de música';return}let c=0;for(const [f,d] of mel){tocando.push(nota(f*2,c,d*PULSO));c+=d*PULSO}inicio=ac?ac.currentTime:0;tocando=tocando.filter(Boolean);btn.textContent='❚❚ Detener música';fin=setTimeout(()=>{tocando=[];btn.textContent='♪ Cajita de música'},c*1000+600)};
+
+/* cuenta regresiva: medianoche al terminar el 24 (hora de Chile) */
+const APERTURA=new Date('2026-12-25T00:00:00-03:00').getTime();
+let abierta=false;
+function reloj(){const falta=APERTURA-Date.now();if(falta<=0||location.hash==='#ensayo'){if(!abierta){abierta=true;$('#reloj').style.display='none';$('#ir').style.display='block';$('#regalo').classList.add('listo');$('#rotulo').textContent='¡Ábreme!';$('#nota').textContent='¡Ya es Navidad!';lluvia(innerWidth/2,260,14)}return}const s=Math.ceil(falta/1000),p=n=>String(n).padStart(2,'0');$('#d').textContent=p(s/86400|0);$('#h').textContent=p((s/3600|0)%24);$('#m').textContent=p((s/60|0)%60);$('#s').textContent=p(s%60)}
+reloj();setInterval(reloj,500);addEventListener('hashchange',reloj);
+
+/* bordes quemados */
+function borde(j){const p=[],n=28,r=()=>(Math.random()*j).toFixed(1);for(let i=0;i<=n;i++)p.push(`${i/n*100}% ${r()}px`);for(let i=1;i<=n;i++)p.push(`calc(100% - ${r()}px) ${i/n*100}%`);for(let i=n-1;i>=0;i--)p.push(`${i/n*100}% calc(100% - ${r()}px)`);for(let i=n-1;i>0;i--)p.push(`${r()}px ${i/n*100}%`);return `polygon(${p.join()})`}
+$('#quemado').style.clipPath=borde(9);$('#papel').style.clipPath=borde(12);
+function verCarta(){document.querySelectorAll('#papel p').forEach((p,i)=>p.style.animationDelay=(.8+i*1.2)+'s');$('#velo').classList.add('abierto');document.body.style.overflow='hidden'}
+$('#ir').onclick=()=>$('#regalo').scrollIntoView({behavior:'smooth',block:'center'});
+$('#regalo').onclick=()=>{const g=$('#regalo');if(!abierta){g.classList.remove('cerrado');void g.offsetWidth;g.classList.add('cerrado');$('#rotulo').textContent='🔒 Todavía no… paciencia';return}if(g.classList.contains('abierto'))return verCarta();g.classList.add('abierto');const r=g.getBoundingClientRect();lluvia(r.left+r.width/2,r.top+60,16);$('#rotulo').textContent='Tu carta ♥';setTimeout(verCarta,1400)};
+$('#cerrar').onclick=()=>{$('#velo').classList.remove('abierto');document.body.style.overflow=''};
+
+/* nieve */
+const cv=$('#nieve'),cx=cv.getContext('2d');let copos=[];
+function medir(){cv.width=innerWidth;cv.height=innerHeight;copos=[...Array(80)].map(()=>({x:azar(0,innerWidth),y:azar(0,innerHeight),r:azar(1,3.2),v:azar(.3,1)}))}
+function nevar(){cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle='#fffc';for(const c of copos){c.y+=c.v;c.x+=Math.sin(c.y/40)*.4;if(c.y>cv.height)c.y=-4;cx.beginPath();cx.arc(c.x,c.y,c.r,0,7);cx.fill()}if(!calma)requestAnimationFrame(nevar)}
+addEventListener('resize',medir);medir();nevar();
+</script>
+</body>
+</html>
